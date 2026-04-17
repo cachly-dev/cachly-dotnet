@@ -2,7 +2,7 @@
 
 Official .NET SDK for [cachly.dev](https://cachly.dev) – Managed Valkey/Redis cache.
 
-**DSGVO-compliant · German servers · 30s provisioning**
+**GDPR-compliant · German servers · Live in 30 seconds**
 
 ## Installation
 
@@ -104,9 +104,9 @@ builder.Services.AddSingleton<CachlyClient>(sp =>
 | `Semantic` | `SemanticCache` helper for AI workloads |
 | `Raw` | Direct `IDatabase` access |
 
-## Batch API – mehrere Ops in einem Round-Trip
+## Batch API — Multiple Ops in One Round-Trip
 
-Bündelt GET/SET/DEL/EXISTS/TTL-Ops in **einem** HTTP-Request oder einer Redis-Pipeline.
+Bundle GET/SET/DEL/EXISTS/TTL operations into **one** HTTP request or Redis pipeline.
 
 ```csharp
 await using var cache = await CachlyClient.ConnectAsync(
@@ -125,7 +125,7 @@ var results = await cache.BatchAsync(new[]
 string? user  = results[0].Value;       // null on miss
 bool    ok    = results[2].Ok ?? false;
 bool    found = results[3].Exists ?? false;
-long    secs  = results[4].TtlSeconds ?? -2; // -1 = kein TTL, -2 = nicht vorhanden
+long    secs  = results[4].TtlSeconds ?? -2; // -1 = no TTL, -2 = key missing
 ```
 
 Ohne `batchUrl` fällt der Client auf eine **StackExchange.Redis-Pipeline** zurück.
@@ -141,6 +141,27 @@ CACHLY_VECTOR_URL=https://api.cachly.dev/v1/sem/your-vector-token
 
 Find both values in your [cachly.dev dashboard](https://cachly.dev/instances).
 
-## License
+## AI Dev Brain — Persistent Memory for Your Coding Assistant
 
+cachly ships a **30-tool MCP server** that gives Claude Code, Cursor, GitHub Copilot, and Windsurf a persistent memory across sessions.
 
+```bash
+npx @cachly-dev/init
+```
+
+`session_start(instance_id, focus)` returns a full briefing in one call: last session summary, relevant lessons, open failures, brain health.
+
+→ Full docs: [cachly.dev/docs/ai-memory](https://cachly.dev/docs/ai-memory)
+
+---
+
+## Links
+
+- 📖 [cachly.dev docs](https://cachly.dev/docs)
+- 🧠 [AI Memory / MCP Server](https://cachly.dev/docs/ai-memory)
+- 🐛 [Issues](https://github.com/cachly-dev/sdk-dotnet/issues)
+- 📦 [NuGet](https://www.nuget.org/packages/Cachly.Client)
+
+---
+
+MIT © [cachly.dev](https://cachly.dev)
