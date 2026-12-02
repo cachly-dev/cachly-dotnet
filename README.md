@@ -1,8 +1,17 @@
 # Cachly.Client – .NET SDK
 
-Official .NET SDK for [cachly.dev](https://cachly.dev) – Managed Valkey/Redis cache.
+> **cachly today:** cachly is a shared team memory for AI coding tools, connected over MCP. "Explain it once. Every AI knows it." It works with Claude Code, Cursor, GitHub Copilot, Windsurf, Cline, Zed, Codex CLI, Gemini CLI, Google Antigravity, Grok Build and JetBrains IDEs, and there is an Obsidian plugin. Set it up with:
+>
+> ```bash
+> npx @cachly-dev/mcp-server@latest autopilot
+> ```
+>
+> More at [cachly.dev](https://cachly.dev/?utm_source=github&utm_medium=repo&utm_campaign=cachly-dotnet).
+>
+> **This repository:** a community-maintained .NET client. It talks to a cachly cache instance through StackExchange.Redis (get, set, delete, counters, batch calls) and offers a semantic cache for LLM answers. The shared team memory itself is set up through the command above, not through this client.
+> By default, no generative AI model reads or rewrites your lessons. A small ranking model in the EU only scores them.
 
-**GDPR-compliant · German servers · Live in 30 seconds**
+**EU hosting**
 
 ## Installation
 
@@ -46,7 +55,7 @@ var report = await cache.GetOrSetAsync(
 
 ## Semantic AI Cache (Speed / Business tiers)
 
-Cache LLM responses by *meaning*, not just exact key. Cut OpenAI costs by 60%.
+Cache LLM responses by *meaning*, not just exact key.
 
 ```csharp
 using Cachly;
@@ -143,10 +152,10 @@ Find both values in your [cachly.dev dashboard](https://cachly.dev/instances).
 
 ## AI Dev Brain — Persistent Memory for Your Coding Assistant
 
-cachly ships a **30-tool MCP server** that gives Claude Code, Cursor, GitHub Copilot, and Windsurf a persistent memory across sessions.
+cachly connects AI coding tools such as Claude Code, Cursor, GitHub Copilot and Windsurf to one shared team memory over MCP.
 
 ```bash
-npx @cachly-dev/init
+npx @cachly-dev/mcp-server@latest autopilot
 ```
 
 `session_start(instance_id, focus)` returns a full briefing in one call: last session summary, relevant lessons, open failures, brain health.
