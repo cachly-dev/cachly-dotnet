@@ -11,11 +11,11 @@
     <Version>0.1.0-beta.1</Version>
     <Authors>cachly.dev</Authors>
     <Company>cachly.dev</Company>
-    <Description>Official .NET SDK for cachly.dev – Managed Valkey/Redis cache with semantic AI caching. DSGVO-compliant · German servers · 30s provisioning.</Description>
+    <Description>Community-maintained .NET client for the cachly cache API. cachly is shared team memory for AI coding tools: https://cachly.dev</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://cachly.dev</PackageProjectUrl>
     <RepositoryUrl>https://github.com/cachlydev/sdk-dotnet</RepositoryUrl>
-    <PackageTags>redis;valkey;cache;cachly;semantic-cache;llm;dsgvo;eu</PackageTags>
+    <PackageTags>cachly;cache;sdk;client;redis-client;llm</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
